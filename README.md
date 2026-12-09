@@ -10,8 +10,8 @@
 python 组装JAR.py upstream.zip dependency.jar
 ```
 
-目标 JAR 的 SHA-256 为 `35a1dfc0b42b16b7d5385364f40e17b1597362590db9b29560b82777e136e2e3`。脚本在写入前验证两个输入，随后逐个校验全部 8,159 个归档成员。
+目标 JAR 的 SHA-256 为 `5ec936dcdf91b910b02d3f234bc79bbbf2c1d179067a8b2d17a6c2974b858386`。脚本在写入前验证两个输入，随后逐个校验全部 8,162 个归档成员。
 
-离线测试覆盖 Fabric 公共入口和客户端注册入口、771 个方块、710 个物品、825 份本体配方、51 个生物群系和 TerraBlender 的 5 个区域。未执行游戏内运行验收。
+离线测试覆盖 Fabric 公共入口和客户端注册入口、771 个方块、710 个物品、825 份本体配方、51 个生物群系和 TerraBlender 的 5 个区域。加装 Arts & Crafts 1.6.0-beta 与 JinxedLib 1.0.5 后，已核验 774 个方块、713 个物品及另 5 份漂白白垩配方。游戏内运行待验收。
 
 原作者为 Team Hibiscus。[固定版本与原作说明](https://github.com/Team-Hibiscus/NaturesSpiritFabric/tree/a50291304b703a39dd93c98ffd8abe70cf866a1d)

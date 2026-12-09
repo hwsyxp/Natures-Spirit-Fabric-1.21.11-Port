@@ -1,0 +1,21 @@
+{
+  "base_sha256": "35a1dfc0b42b16b7d5385364f40e17b1597362590db9b29560b82777e136e2e3",
+  "sha256": "5ec936dcdf91b910b02d3f234bc79bbbf2c1d179067a8b2d17a6c2974b858386",
+  "files": {
+    "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk.json": [
+      "arts",
+      "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk.json",
+      "879dcde0cf42df809f1ca995b4740221b40903bdbb6e1ac227bbc576e03ef8c9"
+    ],
+    "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk_slab.json": [
+      "arts",
+      "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk_slab.json",
+      "ab29d3ad9dc8654e5c30823b02956ade2eec27d7cc1b30fab8ee31a729653240"
+    ],
+    "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk_stairs.json": [
+      "arts",
+      "resourcepacks/arts_and_crafts_res/assets/natures_spirit/items/bleached_chalk_stairs.json",
+      "5ac3d91b79729ece166aa9dab4be642a3d09e4e4b2d81b5282e2e1cdb52de83a"
+    ]
+  }
+}

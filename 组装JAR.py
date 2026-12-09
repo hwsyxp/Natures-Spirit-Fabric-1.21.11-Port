@@ -12,6 +12,11 @@ parser.add_argument("dependency",type=Path)
 parser.add_argument("--output",type=Path)
 args = parser.parse_args()
 manifest = json.loads((base/"组装清单.json").read_bytes())
+extra = json.loads((base/"工艺联动清单.json").read_bytes())
+if extra["base_sha256"] != manifest["sha256"] or manifest["files"].keys() & extra["files"].keys():
+    raise ValueError("工艺联动修订与基线不匹配")
+manifest["files"].update(extra["files"])
+manifest["sha256"] = extra["sha256"]
 def digest(path, algorithm):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream,algorithm).hexdigest()
@@ -28,8 +33,8 @@ if output.exists():
 import tempfile
 with tempfile.TemporaryDirectory(dir=output.resolve().parent) as tmp:
     candidate=Path(tmp)/"candidate.jar"
-    with zipfile.ZipFile(args.upstream) as source, zipfile.ZipFile(args.dependency) as dep, zipfile.ZipFile(base/"移植增量.zip") as delta, zipfile.ZipFile(candidate,"w") as jar:
-        archives={"source":source,"dependency":dep,"delta":delta}
+    with zipfile.ZipFile(args.upstream) as source, zipfile.ZipFile(args.dependency) as dep, zipfile.ZipFile(base/"移植增量.zip") as delta, zipfile.ZipFile(base/"工艺联动修订.zip") as arts, zipfile.ZipFile(candidate,"w") as jar:
+        archives={"source":source,"dependency":dep,"delta":delta,"arts":arts}
         for name,(origin,key,expected) in sorted(manifest["files"].items()):
             data=archives[origin].read(key)
             if hashlib.sha256(data).hexdigest()!=expected:
